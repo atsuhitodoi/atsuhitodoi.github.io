@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atsuhitodoi.github.io/sitemap.xml
