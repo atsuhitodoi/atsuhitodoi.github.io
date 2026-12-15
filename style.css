@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #e8eef5; color: #222; font: 16px/1.65 system-ui, -apple-system, sans-serif; overflow-wrap: anywhere; }
-.wrap { max-width: 720px; margin: 64px auto; padding: 0 24px; }
+.wrap { max-width: 760px; margin: 64px auto; padding: 0 24px; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; font-weight: 650; }
 h2 { font-size: 1.25rem; margin: 36px 0 14px; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
 h3 { font-size: 1rem; margin: 18px 0 4px; }
