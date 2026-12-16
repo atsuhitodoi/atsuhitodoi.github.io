@@ -9,7 +9,7 @@ a { color: #165b9e; text-underline-offset: 3px; }
 .links { margin-top: 32px; }
 @media (max-width: 600px) { .wrap { margin: 36px auto; } }
 body {
-  background-color: #080e1c;
+  background-color: #0b1530;
   background-image:
     radial-gradient(ellipse at 80% 20%, #17255480, transparent 55%),
     radial-gradient(ellipse at 20% 80%, #312e8140, transparent 50%),
