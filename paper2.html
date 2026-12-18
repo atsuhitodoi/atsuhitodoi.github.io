@@ -8,13 +8,146 @@
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_pdf_url" content="https://atsuhitodoi.github.io/paper2.pdf">
 <link rel="canonical" href="https://atsuhitodoi.github.io/paper2.html">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Why a pivotal voter can receive zero at the nucleolus, and why the factor two is sharp for proper weighted voting games.">
+<meta name="citation_abstract" content="Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We prove that the factor two remains sharp in proper weighted voting games. One sequence has quotas approaching one half from above. A second uses componentwise minimum integer representations. In both sequences every voter can be pivotal, no voter has veto power, and the ratio of the largest to the smallest weight tends to one. Yet all voters in the lighter class receive zero at the nucleolus.">
+<style>* { box-sizing: border-box; }
+body { margin: 0; background: #e8eef5; color: #222; font: 16px/1.65 system-ui, -apple-system, sans-serif; overflow-wrap: anywhere; }
+.wrap { max-width: 800px; margin: 64px auto; padding: 0 24px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; font-weight: 650; }
+h2 { font-size: 1.25rem; margin: 36px 0 14px; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin: 18px 0 4px; }
+p { margin: 6px 0 12px; }
+a { color: #165b9e; text-underline-offset: 3px; }
+.links { margin-top: 32px; }
+@media (max-width: 600px) { .wrap { margin: 36px auto; } }
+body {
+  background-color: #0b1530;
+  background-image:
+    radial-gradient(ellipse at 80% 20%, #17255480, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, #312e8140, transparent 50%),
+    radial-gradient(1px 1px at 20px 30px, #ffffff66, transparent),
+    radial-gradient(1px 1px at 80px 120px, #ffffff55, transparent),
+    radial-gradient(1.5px 1.5px at 150px 60px, #ffffff77, transparent),
+    radial-gradient(1px 1px at 40px 180px, #ffffff44, transparent),
+    radial-gradient(1px 1px at 220px 150px, #ffffff88, transparent);
+  background-size:
+    100% 100%,
+    100% 100%,
+    173px 197px,
+    241px 263px,
+    317px 293px,
+    199px 227px,
+    353px 367px;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #e2e8f0;
+}
+
+h1, h2, h3 {
+  color: #f1f5f9;
+}
+
+a {
+  color: #93c5fd;
+}
+
+a:visited {
+  color: #c4b5fd;
+}
+
+a:hover {
+  color: #dbeafe;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #334155;
+}
+
+small, footer {
+  color: #94a3b8;
+}
+
+:root{color-scheme:dark;--ice:#8cded9;--sky:#93c5fd;--muted:#bbcbe0;--line:#354866}
+.wrap{max-width:820px;margin:36px auto 58px}
+nav,footer,.row,.actions,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav,footer{font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:16px;color:var(--muted)}
+h1{font:normal clamp(1.85rem,4.8vw,2.65rem)/1.13 Georgia,serif;letter-spacing:-.022em;text-wrap:balance}
+.kicker{color:var(--ice);font-size:.75rem;letter-spacing:.13em;font-weight:650;text-transform:uppercase;margin:30px 0 11px}
+h2{border:0;font-size:1.28rem;line-height:1.36;margin:29px 0 10px;padding:0;text-wrap:balance}
+p{margin:0 0 13px} .meta,small,figcaption,.fine{color:var(--muted);font-size:.9rem}
+.actions{justify-content:flex-start;gap:20px;margin:18px 0 26px}
+.actions a:first-child{background:#b7dcff;color:#10213c;padding:8px 15px;text-decoration:none;font-weight:650;border-radius:5px}
+.actions a:first-child:hover{background:white}
+.lead{font:1.32rem/1.5 Georgia,serif;color:#f3f7ff}
+figure{background:#101f3c;border:1px solid var(--line);padding:21px 24px;margin:22px 0;border-radius:9px;font-variant-numeric:tabular-nums}
+figure h3{margin:0;font-size:1.05rem} .controls{margin:16px 0;font-size:.93rem}
+select{font:inherit;color:#f4f8ff;padding:6px 9px;border:1px solid #6482ac;background:#192e50;border-radius:5px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:4px}
+.track{background:#283d5e;height:12px;border-radius:3px;overflow:hidden;display:flex}
+.track span{display:block;background:var(--ice)}
+.stack{height:19px;background:#94bef4;margin:4px 0 13px}
+.row{font-size:.92rem;margin-top:10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 18px;font-size:.87rem}
+.legend span:before{content:"";display:inline-block;background:var(--ice);width:10px;height:10px;margin-right:7px;border-radius:2px}
+.legend span+span:before{background:#94bef4}
+figcaption{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.data{display:grid;grid-template-columns:5.4em 1fr 4.3em;gap:10px;align-items:center;font-size:.93rem;margin:9px 0}
+.data strong{text-align:right;color:var(--ice)}
+.eq{font:1.24rem/1.55 Georgia,serif;color:var(--ice);margin:15px 0;text-align:center}
+details{border-top:1px solid var(--line);padding:13px 0}details:first-of-type{margin-top:26px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}details p{margin:12px 0 4px}
+footer{margin-top:15px;padding:18px 0;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:540px){.wrap{padding:0 17px;margin-top:20px}figure{padding:16px 13px}.actions{gap:14px;font-size:.93rem}.data{font-size:.85rem;gap:6px}.controls{align-items:flex-start;flex-direction:column}nav,footer{font-size:.82rem}.lead{font-size:1.18rem}}
+@media(max-width:410px){.kicker{font-size:.66rem;letter-spacing:.08em}.actions{gap:11px;font-size:.82rem}.actions a:first-child{padding:8px 10px}.count{display:none}}
+@media print{body,figure{background:white;color:#222}*{color:black!important}nav,footer,.actions,select{display:none}.track{print-color-adjust:exact}figure{break-inside:avoid}}
+</style>
 </head><body><main class="wrap">
+<nav><a href="index.html">← Atsuhito Doi</a><span>Working papers</span></nav>
+<article>
+<header><p class="kicker">Voting power &nbsp; / &nbsp; Working paper 02</p>
 <h1>The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games</h1>
-<p>Atsuhito Doi</p>
-<p>17 December 2026 — Preprint (not peer-reviewed)</p>
-<p><a href="paper2.pdf">Full text (PDF)</a></p>
-<section><h2>Abstract</h2><p>Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We prove that the factor two remains sharp in proper weighted voting games. One sequence has quotas approaching one half from above. A second uses componentwise minimum integer representations. In both sequences every voter can be pivotal, no voter has veto power, and the ratio of the largest to the smallest weight tends to one. Yet all voters in the lighter class receive zero at the nucleolus.</p></section>
-<p>AI disclosure. OpenAI’s ChatGPT proposed the constructions and proofs, assisted with the literature search, and drafted the English manuscript and Lean code. The author examined the arguments step by step and takes responsibility for the paper.</p>
-<p><a href="index.html">Back to homepage</a></p>
-</main></body></html>
+<p class="meta">Atsuhito Doi · 17 December 2026 · Preprint (not peer-reviewed)</p>
+<div class="actions"><a href="paper2.pdf">Read PDF<span class="count"> · 4 pages</span></a><a href="https://hexagonmath.org/2612.03009v1">Hexagon ↗︎</a><a href="#abstract">Abstract ↓</a></div></header>
+<p class="lead">Can a voter help decide a vote and still receive nothing when the winning side divides the prize?</p>
+<p>Consider five voters with weights 3, 3, 3, 2 and 2. A proposal needs 8 votes to pass. Two heavy voters have only 6 votes between them, so either light voter can supply the decisive 2. Yet the <em>nucleolus</em>, a rule for dividing a unit prize, gives each heavy voter one third and each light voter zero.</p>
+<figure>
+<h3>How the two groups divide the prize</h3>
+<div class="controls"><label for="size">Number of voters</label><select id="size"><option>5</option><option>9</option><option>21</option><option>101</option><option>1001</option></select></div>
+<div id="display" aria-live="polite">
+<p id="rule">3 heavy voters with 3 votes each and 2 light voters with 2 each. The quota is 8 out of 13.</p>
+<div class="legend"><span>Heavy voters</span><span>Light voters</span></div>
+<div class="row"><strong>Voting weight</strong><span id="shares">69.23% / 30.77%</span></div>
+<div class="track stack" aria-hidden="true"><span id="weight" style="width:69.23%"></span></div>
+<div class="row"><strong>Nucleolus</strong><span>100% / 0%</span></div>
+<div class="track stack" aria-hidden="true"><span style="width:100%"></span></div>
+<div class="row"><span>Scaled distance <i>R</i></span><strong id="ratio">1.026</strong></div>
+</div>
+<figcaption>Each bar shows the two groups’ combined shares. As the electorate grows, individual weights become nearly equal. The two light voters can always be pivotal and always receive zero. This is the first sequence in Theorem 1.</figcaption>
+</figure>
+<h2>Why do the light voters get zero?</h2>
+<p>The nucleolus first minimizes the largest complaint a coalition can make about its allocation. A winning coalition can claim the whole prize, so its complaint is one minus its members’ combined payoff.</p>
+<p>In the five-voter example, six coalitions win with exactly 8 votes. Each heavy voter belongs to four of them, each light voter to three. If the two light voters receive a total share <i>z</i>, the average payoff of these six coalitions is</p>
+<p class="eq">⅔ (1 − <i>z</i>) + ½ <i>z</i> = ⅔ − <i>z</i>/6.</p>
+<p>Any positive <i>z</i> leaves at least one winner with less than two thirds. Splitting everything equally among the heavy voters guarantees every winner at least two thirds, since every winner needs two heavy voters. This explains the zero allocation.</p>
+<h2>How far can payoffs move from weights?</h2>
+<p>In a <em>proper</em> voting game, any two winning coalitions share a voter. Could this restriction improve the upper bound of Kurz, Napel and Nohn on the distance between normalized weights <i>w</i> and the nucleolus <i>ν</i>?</p>
+<p class="eq"><i>R</i> = min(<i>q</i>, 1 − <i>q</i>) · ‖<i>ν</i> − <i>w</i>‖₁ / Δ ≤ 2</p>
+<p>Here <i>q</i> is the fraction of total weight needed to win and Δ is the largest individual weight share. The distance counts both losses and gains. In the example the light voters lose 4/13, giving a total distance of 8/13 and <i>R</i> = 40/39.</p>
+<p><strong>Two is the best possible constant even for proper games.</strong> In the example above, the unscaled distance shrinks as the electorate grows, but <i>R</i> approaches two as the quota approaches one half from above. A second construction reaches the same limit with the smallest possible integer weight for each voter and a quota approaching one. The exact half-quota case remains open in the paper.</p>
+<p class="fine">Lean 4.24.0 checked the general upper bound and the first construction’s sharpness result. The paper gives a hand proof for the second construction.</p>
+<section id="abstract"><h2>Abstract</h2><p>Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We prove that the factor two remains sharp in proper weighted voting games. One sequence has quotas approaching one half from above. A second uses componentwise minimum integer representations. In both sequences every voter can be pivotal, no voter has veto power, and the ratio of the largest to the smallest weight tends to one. Yet all voters in the lighter class receive zero at the nucleolus.</p></section>
+<details><summary>AI disclosure</summary><p>OpenAI’s ChatGPT proposed the constructions and proofs, assisted with the literature search, and drafted the English manuscript and Lean code. The author examined the arguments step by step and takes responsibility for the paper.</p></details>
+<details><summary>Suggested citation</summary><p>Doi, Atsuhito (2026). <em>The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games.</em> Hexagon preprint <a href="https://hexagonmath.org/2612.03009v1">2612.03009v1</a>.</p></details>
+</article>
+<footer><span>Related paper</span><a href="paper3.html">How voting thresholds change Banzhaf power →</a></footer>
+</main><script>const size=document.getElementById('size');
+function update(){
+ const n=Number(size.value),m=n-2,H=(m+3)/2,r=H-1,W=m*H+2*r,Q=W-r*H+1;
+ const heavy=100*m*H/W;
+ document.getElementById('rule').textContent=m+' heavy voters with '+H+' votes each and 2 light voters with '+r+' each. The quota is '+Q+' out of '+W+'.';
+ document.getElementById('shares').textContent=heavy.toFixed(2)+'% / '+(100-heavy).toFixed(2)+'%';
+ document.getElementById('weight').style.width=heavy+'%';
+ document.getElementById('ratio').textContent=(4*r*(r*H-1)/(H*W)).toFixed(3);
+}
+size.addEventListener('change',update);update();</script></body></html>
