@@ -8,8 +8,8 @@
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_pdf_url" content="https://atsuhitodoi.github.io/paper2.pdf">
 <link rel="canonical" href="https://atsuhitodoi.github.io/paper2.html">
-<meta name="description" content="Why a pivotal voter can receive zero at the nucleolus, and why the factor two is sharp for proper weighted voting games.">
-<meta name="citation_abstract" content="Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We prove that the factor two remains sharp in proper weighted voting games. One sequence has quotas approaching one half from above. A second uses componentwise minimum integer representations. In both sequences every voter can be pivotal, no voter has veto power, and the ratio of the largest to the smallest weight tends to one. Yet all voters in the lighter class receive zero at the nucleolus.">
+<meta name="description" content="The factor two is sharp even at a quota of exactly one half. Explore how changing voting weights can leave every outcome and the nucleolus unchanged.">
+<meta name="citation_abstract" content="Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We show that the factor two is sharp even for proper games with quota exactly one half. In our construction the light voters break ties among the heavy voters and receive more than their weight share. Two other sequences have nearly equal weights and give the light voters zero. In one sequence the quota approaches one half from above. In the other it approaches one. This second sequence uses componentwise minimum integer representations.">
 <style>* { box-sizing: border-box; }
 body { margin: 0; background: #e8eef5; color: #222; font: 16px/1.65 system-ui, -apple-system, sans-serif; overflow-wrap: anywhere; }
 .wrap { max-width: 800px; margin: 64px auto; padding: 0 24px; }
@@ -101,16 +101,48 @@ footer{margin-top:15px;padding:18px 0;border-top:1px solid var(--line);border-bo
 @media(max-width:540px){.wrap{padding:0 17px;margin-top:20px}figure{padding:16px 13px}.actions{gap:14px;font-size:.93rem}.data{font-size:.85rem;gap:6px}.controls{align-items:flex-start;flex-direction:column}nav,footer{font-size:.82rem}.lead{font-size:1.18rem}}
 @media(max-width:410px){.kicker{font-size:.66rem;letter-spacing:.08em}.actions{gap:11px;font-size:.82rem}.actions a:first-child{padding:8px 10px}.count{display:none}}
 @media print{body,figure{background:white;color:#222}*{color:black!important}nav,footer,.actions,select{display:none}.track{print-color-adjust:exact}figure{break-inside:avoid}}
+input[type=range]{display:block;accent-color:var(--ice);width:100%;margin:5px 0;height:30px;cursor:pointer}
+output,.value{color:var(--ice);font-weight:650}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+#half .row{margin:12px 0 4px}
+#half .stack{height:15px}
+#half .track{background:#283d5e}
+#half .track span{background:#94bef4}
+#half .track .fixed{background:var(--ice)}
+#half .results{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+#half .results strong{display:block;font:1.5rem Georgia,serif;color:#eef5ff}
+#half .results small{display:block}
+#half .rule{margin:10px 0;color:var(--muted);font-size:.92rem}
+@media(max-width:410px){#half .row{font-size:.84rem}#half .results strong{font-size:1.22rem}}
 </style>
 </head><body><main class="wrap">
 <nav><a href="index.html">← Atsuhito Doi</a><span>Working papers</span></nav>
 <article>
 <header><p class="kicker">Voting power &nbsp; / &nbsp; Working paper 02</p>
 <h1>The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games</h1>
-<p class="meta">Atsuhito Doi · 17 December 2026 · Preprint (not peer-reviewed)</p>
-<div class="actions"><a href="paper2.pdf">Read PDF<span class="count"> · 4 pages</span></a><a href="https://hexagonmath.org/2612.03009v1">Hexagon ↗︎</a><a href="#abstract">Abstract ↓</a></div></header>
-<p class="lead">Can a voter help decide a vote and still receive nothing when the winning side divides the prize?</p>
-<p>Consider five voters with weights 3, 3, 3, 2 and 2. A proposal needs 8 votes to pass. Two heavy voters have only 6 votes between them, so either light voter can supply the decisive 2. Yet the <em>nucleolus</em>, a rule for dividing a unit prize, gives each heavy voter one third and each light voter zero.</p>
+<p class="meta">Atsuhito Doi · Version 2 · 19 December 2026 · Preprint (not peer-reviewed)</p>
+<div class="actions"><a href="paper2.pdf">Read PDF<span class="count"> · 6 pages</span></a><a href="https://hexagonmath.org/2612.03009">Hexagon ↗︎</a><a href="#abstract">Abstract ↓</a></div></header>
+<p class="lead">What if four voters each went from 3 votes to 25, yet every possible vote still had the same outcome?</p>
+<p>Imagine a committee with four heavy voters and five light voters. Each light voter has one vote. A proposal needs at least half the total voting weight to pass. Three heavy voters can pass it on their own. If the heavy voters split two against two, the five light voters decide by majority.</p>
+<p>The <em>nucleolus</em> divides a prize according to which groups can win. As long as the same groups win, the division stays the same. In this committee the five light voters together get <strong>5/17 of the prize</strong>, even when their share of the votes falls below 5%.</p>
+<figure id="half">
+<h3>Five light voters in a committee of nine</h3>
+<div class="row"><label for="votes">Votes per heavy voter</label><output for="votes" id="amount">25</output></div>
+<input type="range" id="votes" min="3" max="25" step="1" value="25" aria-describedby="half-note">
+<div class="ends"><span>3 votes</span><span>25 votes</span></div>
+<p class="rule" id="threshold">53 of 105 votes needed to win</p>
+<div class="row"><strong>Light voters’ share of votes</strong><span id="nominal">5/105 · 4.76%</span></div>
+<div class="track stack" aria-hidden="true"><span id="lightbar" style="width:4.7619%"></span></div>
+<div class="row"><strong>Light voters’ share of the prize</strong><span>5/17 · 29.41%</span></div>
+<div class="track stack" aria-hidden="true"><span class="fixed" style="width:29.411765%"></span></div>
+<div class="results" aria-live="polite"><div><small>Gap in percentage points</small><strong id="gap">24.65</strong></div><div><small>Scaled distance <i>R</i></small><strong id="halfR">1.035</strong></div></div>
+<figcaption id="half-note">Move the slider to 3 and the two shares coincide. At 25, the light voters hold just 5 of 105 votes. They still break every tie among the heavy voters. Both bars use a scale from 0 to 100%.</figcaption>
+</figure>
+<h2>Why do the outcomes stay the same?</h2>
+<p>Even at the lowest setting, three heavy voters have 9 votes and everyone else has 8. Increasing the heavy weight widens that lead. In a two–two split, the heavy votes cancel out, so three light voters still decide the outcome. The total weight is always odd. Exactly one side wins in every split, which makes this a <em>constant-sum</em> game.</p>
+<p>At 3 votes per heavy voter, there are two ways to win with no member to spare. One takes three heavy voters. The other takes two heavy voters and three light voters. Each group has exactly 9 votes and loses if any member leaves. By <a href="https://doi.org/10.1137/0116042">Peleg’s theorem</a>, the nucleolus here gives each heavy voter 3/17 and each light voter 1/17. These payoffs persist across the slider’s entire range.</p>
+<h2>Can a decisive voter get nothing?</h2>
+<p>Consider five voters with weights 3, 3, 3, 2 and 2. A proposal needs 8 votes to pass. Two heavy voters have only 6 votes between them, so either light voter can supply the decisive 2. Yet the nucleolus gives each heavy voter one third and each light voter zero.</p>
 <figure>
 <h3>How the two groups divide the prize</h3>
 <div class="controls"><label for="size">Number of voters</label><select id="size"><option>5</option><option>9</option><option>21</option><option>101</option><option>1001</option></select></div>
@@ -133,12 +165,13 @@ footer{margin-top:15px;padding:18px 0;border-top:1px solid var(--line);border-bo
 <h2>How far can payoffs move from weights?</h2>
 <p>In a <em>proper</em> voting game, any two winning coalitions share a voter. Could this restriction improve the upper bound of Kurz, Napel and Nohn on the distance between normalized weights <i>w</i> and the nucleolus <i>ν</i>?</p>
 <p class="eq"><i>R</i> = min(<i>q</i>, 1 − <i>q</i>) · ‖<i>ν</i> − <i>w</i>‖₁ / Δ ≤ 2</p>
-<p>Here <i>q</i> is the fraction of total weight needed to win and Δ is the largest individual weight share. The distance counts both losses and gains. In the example the light voters lose 4/13, giving a total distance of 8/13 and <i>R</i> = 40/39.</p>
-<p><strong>Two is the best possible constant even for proper games.</strong> In the example above, the unscaled distance shrinks as the electorate grows, but <i>R</i> approaches two as the quota approaches one half from above. A second construction reaches the same limit with the smallest possible integer weight for each voter and a quota approaching one. The exact half-quota case remains open in the paper.</p>
-<p class="fine">Lean 4.24.0 checked the general upper bound and the first construction’s sharpness result. The paper gives a hand proof for the second construction.</p>
-<section id="abstract"><h2>Abstract</h2><p>Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We prove that the factor two remains sharp in proper weighted voting games. One sequence has quotas approaching one half from above. A second uses componentwise minimum integer representations. In both sequences every voter can be pivotal, no voter has veto power, and the ratio of the largest to the smallest weight tends to one. Yet all voters in the lighter class receive zero at the nucleolus.</p></section>
-<details><summary>AI disclosure</summary><p>OpenAI’s ChatGPT proposed the constructions and proofs, assisted with the literature search, and drafted the English manuscript and Lean code. The author examined the arguments step by step and takes responsibility for the paper.</p></details>
-<details><summary>Suggested citation</summary><p>Doi, Atsuhito (2026). <em>The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games.</em> Hexagon preprint <a href="https://hexagonmath.org/2612.03009v1">2612.03009v1</a>.</p></details>
+<p>Here <i>q</i> is the fraction of total weight needed to win and Δ is the largest individual weight share. The distance counts both losses and gains. In the five-voter example the light voters lose 4/13, giving a total distance of 8/13 and <i>R</i> = 40/39.</p>
+<p><strong>Two is the best possible constant even when the quota is exactly one half.</strong> In the nine-voter example, <i>R</i> rises from 0 to 88/85. Theorem 2 extends the example to larger committees. With 2<i>k</i> heavy voters holding (2<i>k</i> + 1)² votes each and 2<i>k</i> + 1 light voters holding one each, <i>R</i> approaches 2 as <i>k</i> grows. Every voter receives a positive share of the prize.</p>
+<p>Theorem 1 reaches the same limit in two other ways. In both, individual weights become nearly equal and the light voters receive zero. In the first, the quota approaches one half from above. In the second, it approaches one and each voter has the smallest integer weight possible for that game.</p>
+<p class="fine">Lean 4.24.0 verified the general upper bound and the lower bound in Theorem 1(i). Theorem 1(ii) and Theorem 2 have written proofs and have not been formalized in Lean.</p>
+<section id="abstract"><h2>Abstract</h2><p>Kurz, Napel and Nohn bound the ℓ₁ distance between the nucleolus and normalized voting weights by twice the largest weight divided by the smaller of the quota and its complement. We show that the factor two is sharp even for proper games with quota exactly one half. In our construction the light voters break ties among the heavy voters and receive more than their weight share. Two other sequences have nearly equal weights and give the light voters zero. In one sequence the quota approaches one half from above. In the other it approaches one. This second sequence uses componentwise minimum integer representations.</p></section>
+<details><summary>AI disclosure</summary><p>OpenAI’s ChatGPT proposed constructions and proofs, assisted with the literature search, and drafted the manuscript and Lean code. In particular, dot in ChatGPT proposed the construction and proof of Theorem 2. The author takes responsibility for the paper.</p></details>
+<details><summary>Suggested citation</summary><p>Doi, Atsuhito (2026). <em>The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games.</em> Version 2, 19 December 2026. <a href="https://hexagonmath.org/2612.03009">Hexagon 2612.03009</a>.</p></details>
 </article>
 <footer><span>Related paper</span><a href="paper3.html">How voting thresholds change Banzhaf power →</a></footer>
 </main><script>const size=document.getElementById('size');
@@ -150,4 +183,17 @@ function update(){
  document.getElementById('weight').style.width=heavy+'%';
  document.getElementById('ratio').textContent=(4*r*(r*H-1)/(H*W)).toFixed(3);
 }
-size.addEventListener('change',update);update();</script></body></html>
+size.addEventListener('change',update);update(); 
+const byId=id=>document.getElementById(id);
+const votes=byId('votes');
+function showHalf(){
+ const H=Number(votes.value), W=4*H+5, light=5/W, difference=5/17-light;
+ byId('amount').textContent=H;
+ byId('threshold').textContent=Math.ceil(W/2)+' of '+W+' votes needed to win';
+ byId('nominal').textContent='5/'+W+' · '+(100*light).toFixed(2)+'%';
+ byId('lightbar').style.width=(100*light)+'%';
+ byId('gap').textContent=(100*difference).toFixed(2);
+ byId('halfR').textContent=(difference*W/H).toFixed(3);
+}
+votes.addEventListener('input',showHalf);showHalf();
+</script></body></html>
